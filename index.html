@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="./logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="./manifest.json?v=9">
+    <link rel="manifest" href="./manifest.json?v=11">
 
     <style>
         /* CSS Reset */
@@ -578,7 +578,7 @@
             background-color: var(--primary-dark);
             color: var(--white);
             text-align: center;
-            padding: 20px 15px;
+            padding: 20px 15px 14px 15px;
             font-size: 20px;
             margin-top: auto;
             border-top: 3px solid var(--accent-gold);
@@ -587,6 +587,26 @@
             font-size: 17px;
             color: var(--accent-gold);
             margin-top: 5px;
+        }
+        /* Subtle Watermark Credit */
+        .footer-credit {
+            margin-top: 12px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.22);
+            direction: ltr;
+            user-select: none;
+        }
+        .footer-credit a {
+            color: rgba(255, 255, 255, 0.28);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-credit a:hover {
+            color: rgba(255, 255, 255, 0.55);
         }
 
         /* TABLET & MOBILE RESPONSIVE SETTINGS */
@@ -689,7 +709,7 @@
             .content-card { padding: 18px; }
             .section-title { font-size: 26px; }
             ul.styled-list li::before { font-size: 22px; top: -2px; }
-            footer { font-size: 17px; padding: 14px; }
+            footer { font-size: 17px; padding: 14px 14px 10px 14px; }
 
             .staff-grid, .contact-grid, .filter-grid, .gallery-grid {
                 grid-template-columns: 1fr;
@@ -785,7 +805,7 @@
         <div class="news-ticker-inner">
             <span data-key="newsTitle">تازہ ترین:</span>
             <marquee direction="right" scrollamount="6" data-key="newsMarquee">
-                نئے تعلیمی سال کے لیے داخلے جاری ہیں۔ فارم بھرنے کی آخری تاریخ ۲۰ شوال المکرم ہے۔
+                خوشخبری! الحمدللہ جامعہ اسلامیہ دریاباد کی آفیشل ویب سائٹ (jidariyabad.in) پر آپ کا پرتپاک خیرمقدم ہے۔
             </marquee>
         </div>
     </div>
@@ -985,6 +1005,10 @@
                             <span data-key="emailLabel">ای میل:</span> 
                             <a href="mailto:jamiadariyabad@gmail.com" class="ltr-num" style="color: var(--primary-dark); text-decoration: none;">jamiadariyabad@gmail.com</a>
                         </p>
+                        <p class="contact-row">
+                            <span data-key="webLabel">ویب سائٹ:</span> 
+                            <a href="https://jidariyabad.in" target="_blank" rel="noopener noreferrer" class="ltr-num" style="color: var(--primary-dark); text-decoration: none;">www.jidariyabad.in</a>
+                        </p>
                     </div>
 
                     <div class="contact-box">
@@ -1012,6 +1036,7 @@
     <footer>
         <div data-key="footerText">تمام حقوق محفوظ ہیں © 2026 جامعہ اسلامیہ دریاباد</div>
         <div class="footer-sub" data-key="footerAddress">پوسٹ دودھارا، ضلع سنت کبیر نگر، یو پی - 272125 | رابطہ: 9451859733-91+ | 9044330940-91+</div>
+        <div class="footer-credit">Created by <a href="https://abuumair.in" target="_blank" rel="noopener noreferrer">abuumair.in</a></div>
     </footer>
 
     <!-- PDF VIEWER MODAL -->
@@ -1212,7 +1237,7 @@
                 bannerText: "زیرِ نگرانی: اہل حدیث تعلیمی و رفاہی سوسائٹی",
                 bannerDirector: "مؤسس و مشرفِ عام: فضیلۃ الشیخ ڈاکٹر عبد الباری بن فتح اللہ المدنی حفظہ اللہ",
                 bannerNazim: "امین عام و ناظمِ اعلیٰ: فضیلۃ الشیخ عتیق الرحمن الندوی حفظہ اللہ",
-                newsTitle: "تازہ ترین:", newsMarquee: "نئے تعلیمی سال کے لیے داخلے جاری ہیں۔ فارم بھرنے کی آخری تاریخ ۲۰ شوال المکرم ہے۔",
+                newsTitle: "تازہ ترین:", newsMarquee: "خوشخبری! الحمدللہ جامعہ اسلامیہ دریاباد کی آفیشل ویب سائٹ (jidariyabad.in) پر آپ کا پرتپاک خیرمقدم ہے۔",
                 welcomeHeading: "خوش آمدید", aboutText: "جامعہ اسلامیہ دریاباد ایک عظیم دینی درسگاہ ہے جہاں قرآن، حدیث، فقہ اور دیگر اسلامی علوم کے ساتھ ساتھ عصری تعلیم کا بھی بہترین انتظام ہے۔ ہمارا مقصد ایسی نسل تیار کرنا ہے جو دین اور دنیا دونوں میں کامیابی حاصل کر سکے۔",
                 latestAnnouncementsHeading: "اہم اعلانات", viewAllAnnBtn: "تمام اعلانات دیکھیں", loadingText: "لوڈ ہو رہا ہے...",
                 noAnnouncementsText: "فی الحال کوئی اعلان موجود نہیں ہے۔",
@@ -1234,7 +1259,7 @@
                 selectClassPrompt: "براہ کرم اوپر سے اپنا درجہ منتخب کریں۔", noResultFound: "اس درجے کا کوئی رزلٹ موجود نہیں ہے۔",
                 addressHeading: "خط و کتابت کا پتہ", nazimLabel: "امین عام و ناظمِ اعلیٰ:", nazimName: "فضیلۃ الشیخ عتیق الرحمن الندوی",
                 fullAddress: "جامعہ اسلامیہ دریاباد، پوسٹ دودھارا، ضلع سنت کبیر نگر، یو پی - 272125",
-                phoneLabel: "رابطہ نمبر (امین عام و ناظمِ اعلیٰ):", shaikhPhoneLabel: "شیخ الجامعہ (فضیلۃ الشیخ سیف الرحمن المدنی):", emailLabel: "ای میل:",
+                phoneLabel: "رابطہ نمبر (امین عام و ناظمِ اعلیٰ):", shaikhPhoneLabel: "شیخ الجامعہ (فضیلۃ الشیخ سیف الرحمن المدنی):", emailLabel: "ای میل:", webLabel: "ویب سائٹ:",
                 bankHeading: "ترسیلِ زر (بینک تفصیلات)", accHolderLabel: "نامِ اکاؤنٹ:", accHolderName: "اہل حدیث تعلیمی و رفاہی سوسائٹی / جامعہ اسلامیہ دریاباد",
                 accNumLabel: "اکاؤنٹ نمبر (A/C):", ifscLabel: "آئی ایف ایس سی کوڈ (IFSC):",
                 footerText: "تمام حقوق محفوظ ہیں © 2026 جامعہ اسلامیہ دریاباد",
@@ -1247,7 +1272,7 @@
                 bannerText: "تحت إشراف: جمعية أهل الحديث التعليمية والرفاهية",
                 bannerDirector: "المؤسس والمشرف العام: فضيلة الشيخ الدكتور عبد الباري بن فتح الله المدني حفظه الله",
                 bannerNazim: "الأمين العام وناظم الجامعة: فضيلة الشيخ عتيق الرحمن الندوي حفظه الله",
-                newsTitle: "آخر الأخبار:", newsMarquee: "القبول للعام الدراسي الجديد مستمر. آخر موعد لتقديم الاستمارات هو 20 شوال.",
+                newsTitle: "آخر الأخبار:", newsMarquee: "بشرى سارة! الحمد لله، أهلاً وسهلاً ومرحباً بكم في الموقع الرسمي للجامعة الإسلامية بدرياباد (jidariyabad.in).",
                 welcomeHeading: "مرحباً بكم", aboutText: "الجامعة الإسلامية بدرياباد هي مؤسسة تعليمية دينية عظيمة توفر تعليماً ممتازاً في القرآن والحديث والفقه وغيرها من العلوم الإسلامية إلى جانب التعليم العصري.",
                 latestAnnouncementsHeading: "أهم الإعلانات", viewAllAnnBtn: "عرض جميع الإعلانات", loadingText: "جاري التحميل...",
                 noAnnouncementsText: "لا توجد إعلانات حالياً.",
@@ -1268,7 +1293,7 @@
                 selectClassPrompt: "يرجى تحديد صفك الدراسي من الأعلى.", noResultFound: "لا توجد نتائج مسجلة لهذا الصف.",
                 addressHeading: "عنوان المراسلة", nazimLabel: "الأمين العام وناظم الجامعة:", nazimName: "فضيلة الشيخ عتيق الرحمن الندوي",
                 fullAddress: "الجامعة الإسلامية بدرياباد، بريد دودهارا، مديرية سنت كبير نغر، يو بي - 272125، الهند",
-                phoneLabel: "رقم الهاتف (الأمين العام وناظم الجامعة):", shaikhPhoneLabel: "شيخ الجامعة (فضيلة الشيخ سيف الرحمن المدني):", emailLabel: "البريد الإلكتروني:",
+                phoneLabel: "رقم الهاتف (الأمين العام وناظم الجامعة):", shaikhPhoneLabel: "شيخ الجامعة (فضيلة الشيخ سيف الرحمن المدني):", emailLabel: "البريد الإلكتروني:", webLabel: "الموقع الإلكتروني:",
                 bankHeading: "بيانات الحساب البنكي للتبرعات", accHolderLabel: "اسم الحساب:", accHolderName: "جمعية أهل الحديث التعليمية والرفاهية / الجامعة الإسلامية بدرياباد",
                 accNumLabel: "رقم الحساب (A/C):", ifscLabel: "رمز IFSC:",
                 footerText: "جميع الحقوق محفوظة © 2026 الجامعة الإسلامية بدرياباد",
@@ -1281,7 +1306,7 @@
                 bannerText: "Under the Supervision of: Ahl-e-Hadees Educational & Welfare Society",
                 bannerDirector: "Founder & General Supervisor: Fazeelat Ash-Sheikh Dr. Abdul Bari bin Fathullah Al-Madani",
                 bannerNazim: "General Secretary & Nazim-e-Ala: Fazeelat Ash-Sheikh Atiqur Rahman An-Nadwi",
-                newsTitle: "Latest News:", newsMarquee: "Admissions for the new academic year are open. The last date to apply is 20th Shawwal.",
+                newsTitle: "Latest News:", newsMarquee: "Good News! Alhamdulillah, a warm welcome to the official website of Jamia Islamia Dariyabad (jidariyabad.in).",
                 welcomeHeading: "Welcome", aboutText: "Jamia Islamia Dariyabad is a prestigious religious institution offering excellent education in Quran, Hadith, Fiqh along with modern subjects.",
                 latestAnnouncementsHeading: "Important Announcements", viewAllAnnBtn: "View All Announcements", loadingText: "Loading...",
                 noAnnouncementsText: "No announcements available at the moment.",
@@ -1302,7 +1327,7 @@
                 selectClassPrompt: "Please select your class from the dropdown above.", noResultFound: "No results found for this class.",
                 addressHeading: "Correspondence Address", nazimLabel: "General Secretary & Nazim-e-Ala:", nazimName: "Fazeelat Ash-Sheikh Atiqur Rahman An-Nadwi",
                 fullAddress: "Jamia Islamia Dariyabad, Post Dudhara, Dist. Sant Kabir Nagar, U.P. - 272125",
-                phoneLabel: "Contact Number (General Secretary & Nazim-e-Ala):", shaikhPhoneLabel: "Sheikh-ul-Jamia (Fazeelat Ash-Sheikh Saifur Rahman Al-Madani):", emailLabel: "Email:",
+                phoneLabel: "Contact Number (General Secretary & Nazim-e-Ala):", shaikhPhoneLabel: "Sheikh-ul-Jamia (Fazeelat Ash-Sheikh Saifur Rahman Al-Madani):", emailLabel: "Email:", webLabel: "Website:",
                 bankHeading: "Bank Details for Remittance", accHolderLabel: "Account Name:", accHolderName: "Ahl-e-Hadees Educational & Welfare Society / Jamia Islamia Dariyabad",
                 accNumLabel: "Account No. (A/C):", ifscLabel: "IFSC Code:",
                 footerText: "All rights reserved © 2026 Jamia Islamia Dariyabad",
@@ -1315,7 +1340,7 @@
                 bannerText: "देखरेख: अहल-ए-हदीस एजुकेशनल एंड वेलफेयर सोसाइटी",
                 bannerDirector: "संस्थापक एवं महासचिव: फ़ज़ीलत अश-शेख डॉ. अब्दुल बारी बिन फ़तहुल्लाह अल-मदनी",
                 bannerNazim: "महासचिव एवं नाज़िम-ए-आला: फ़ज़ीलत अश-शेख अतीक़ुर्रहमान अन-नदवी",
-                newsTitle: "ताज़ा ख़बर:", newsMarquee: "नए शैक्षणिक वर्ष के लिए दाखिले जारी हैं। फॉर्म भरने की अंतिम तिथि 20 शव्वाल है।",
+                newsTitle: "ताज़ा ख़बर:", newsMarquee: "खुशखबरी! अलहम्दुलिल्लाह, जामिया इस्लामिया दरियाबाद की आधिकारिक वेबसाइट (jidariyabad.in) पर आपका हार्दिक स्वागत है।",
                 welcomeHeading: "स्वागत है", aboutText: "जामिया इस्लामिया दरियाबाद एक महान धार्मिक शिक्षण संस्थान है जहाँ कुरान, हदीस, फिकह के साथ-साथ आधुनिक शिक्षा का बेहतरीन प्रबंध है।",
                 latestAnnouncementsHeading: "महत्वपूर्ण सूचनाएं", viewAllAnnBtn: "सभी सूचनाएं देखें", loadingText: "लोड हो रहा है...",
                 noAnnouncementsText: "वर्तमान में कोई सूचना उपलब्ध नहीं है।",
@@ -1336,7 +1361,7 @@
                 selectClassPrompt: "कृपया ऊपर से अपनी कक्षा चुनें।", noResultFound: "इस कक्षा के लिए कोई परिणाम नहीं मिला।",
                 addressHeading: "पत्राचार का पता", nazimLabel: "महासचिव एवं नाज़िम-ए-आला:", nazimName: "फ़ज़ीलत अश-शेख अतीक़ुर्रहमान अन-नदवी",
                 fullAddress: "जामिया इस्लामिया दरियाबाद, पोस्ट दुधारा, जिला संत कबीर नगर, उ.प्र. - 272125",
-                phoneLabel: "संपर्क नंबर (महासचिव एवं नाज़िम-ए-आला):", shaikhPhoneLabel: "शेख़ुल जामिया (फ़ज़ीलत अश-शेख़ सैफ़ुर्रहमान अल-मदनी):", emailLabel: "ईमेल:",
+                phoneLabel: "संपर्क नंबर (महासचिव एवं नाज़िम-ए-आला):", shaikhPhoneLabel: "शेख़ुल जामिया (फ़ज़ीलत अश-शेख़ सैफ़ुर्रहमान अल-मदनी):", emailLabel: "ईमेल:", webLabel: "वेबसाइट:",
                 bankHeading: "बैंक विवरण (सहयोग हेतु)", accHolderLabel: "खाता नाम:", accHolderName: "अहल-ए-हदीस एजुकेशनल एंड वेलफेयर सोसाइटी / जामिया इस्लामिया दरियाबाद",
                 accNumLabel: "खाता संख्या (A/C):", ifscLabel: "IFSC कोड:",
                 footerText: "सर्वाधिकार सुरक्षित © 2026 जामिया इस्लामिया दरियाबाद",
@@ -1556,7 +1581,7 @@
             }
         };
 
-   // --- 4. FETCH PHOTOS (CLEAN MULTILINGUAL RENDER) ---
+        // --- 4. FETCH PHOTOS (CLEAN MULTILINGUAL RENDER) ---
         window.allPhotosData = {};
 
         function formatDriveImageUrl(url) {
