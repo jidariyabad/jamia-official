@@ -1442,20 +1442,26 @@
             window.showPage('announcements', annNavBtn);
         };
 
-        // --- OPEN PDF IN IFRAME ---
+// --- OPEN PDF IN IFRAME ---
         window.openPdf = function(url) {
-            let cleanUrl = url;
-            if (cleanUrl.includes('drive.google.com')) {
-                if (cleanUrl.includes('/view')) {
-                    cleanUrl = cleanUrl.split('/view')[0] + '/preview';
-                } else if (cleanUrl.includes('uc?export=view&id=')) {
-                    let fileId = cleanUrl.split('id=')[1].split('&')[0];
-                    cleanUrl = 'https://drive.google.com/file/d/' + fileId + '/preview';
-                } else if (!cleanUrl.includes('/preview')) {
-                    cleanUrl += '/preview'; 
+            if (!url) return;
+            let cleanUrl = url.trim().replace(/^https:\/\//i, 'https://');
+            if (cleanUrl.toLowerCase().includes('drive.google.com')) {
+                let fileId = '';
+                if (cleanUrl.includes('/d/')) {
+                    fileId = cleanUrl.split('/d/')[1].split('/')[0].split('?')[0];
+                } else if (cleanUrl.includes('id=')) {
+                    fileId = cleanUrl.split('id=')[1].split('&')[0];
+                }
+                if (fileId) {
+                    cleanUrl = `https://drive.google.com/file/d/${fileId}/preview`;
                 }
             }
-            document.getElementById('pdfIframe').src = cleanUrl;
+            const iframe = document.getElementById('pdfIframe');
+            iframe.src = 'about:blank';
+            setTimeout(() => {
+                iframe.src = cleanUrl;
+            }, 50);
             document.getElementById('pdfModal').style.display = 'block';
             document.body.style.overflow = 'hidden'; 
         };
