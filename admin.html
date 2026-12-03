@@ -420,7 +420,7 @@
                 </div>
             </div>
 
-<!-- TAB 3: Magazine -->
+            <!-- TAB 3: Magazine (Add / Edit / Delete + Link Preview) -->
             <div id="magTab" class="tab-content">
                 <form id="magazineForm">
                     <h3 id="magFormHeading">نیا میگزین شامل کریں</h3>
@@ -512,7 +512,7 @@
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getDatabase, ref as dbRef, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-       const firebaseConfig = {
+        const firebaseConfig = {
             apiKey: "AIzaSyC46nTE_ZtStiSGW76DDlYtaIx2p_Djatg",
             authDomain: "jidariyabad-97562.firebaseapp.com",
             databaseURL: "https://jidariyabad-97562-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -690,28 +690,61 @@
             document.getElementById('extraAnnLangsBox').style.display = 'none';
         };
 
-        // 3. Magazines (Load for Delete)
+        // 3. Magazines (Load for Edit, Link Preview & Delete)
+        window.adminMagsMap = {};
         onValue(dbRef(db, 'jamiaData/magazines'), (snapshot) => {
             const list = document.getElementById('magAdminList');
             list.innerHTML = '';
+            window.adminMagsMap = {};
             if(snapshot.exists()) {
                 snapshot.forEach(category => {
-                    const catName = category.key === 'jamia_mag' ? 'مجلہ استدراک' : 'طلبہ کا میگزین';
+                    const catKey = category.key;
+                    const catName = catKey === 'jamia_mag' ? 'مجلہ استدراک' : 'طلبہ کا میگزین';
+                    window.adminMagsMap[catKey] = {};
                     category.forEach(item => {
                         const data = item.val();
-                        const path = `jamiaData/magazines/${category.key}/${item.key}`;
+                        window.adminMagsMap[catKey][item.key] = data;
+                        const path = `jamiaData/magazines/${catKey}/${item.key}`;
+                        const safeUrl = (data.url || '').trim().replace(/^https:\/\//i, 'https://');
                         list.innerHTML += `
                             <div class="data-item">
                                 <div class="item-info">
                                     <span class="item-badge">${catName}</span>
                                     <span class="item-title">${data.title}</span>
+                                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="font-family: Arial, sans-serif; font-size: 14px; color: #187a5d; direction: ltr; text-align: left; word-break: break-all;">${safeUrl}</a>
                                 </div>
-                                <button type="button" class="del-btn" onclick="deleteItem('${path}')">ڈیلیٹ</button>
+                                <div class="action-btns">
+                                    <button type="button" class="edit-btn" onclick="editMagazine('${catKey}', '${item.key}')">ترمیم</button>
+                                    <button type="button" class="del-btn" onclick="deleteItem('${path}')">ڈیلیٹ</button>
+                                </div>
                             </div>`;
                     });
                 });
             } else { list.innerHTML = "<p>کوئی میگزین موجود نہیں ہے۔</p>"; }
         });
+
+        window.editMagazine = function(catKey, id) {
+            const item = window.adminMagsMap[catKey] && window.adminMagsMap[catKey][id];
+            if (!item) return;
+            document.getElementById('editMagId').value = id;
+            document.getElementById('editMagOldCat').value = catKey;
+            document.getElementById('magCategory').value = catKey;
+            document.getElementById('magTitle').value = item.title || "";
+            document.getElementById('magLink').value = item.url || "";
+            document.getElementById('magFormHeading').innerText = "میگزین میں ترمیم کریں";
+            document.getElementById('saveMagBtn').innerText = "تبدیلیاں محفوظ کریں";
+            document.getElementById('cancelMagEditBtn').style.display = 'inline-block';
+            document.getElementById('magazineForm').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.resetMagForm = function() {
+            document.getElementById('magazineForm').reset();
+            document.getElementById('editMagId').value = "";
+            document.getElementById('editMagOldCat').value = "";
+            document.getElementById('magFormHeading').innerText = "نیا میگزین شامل کریں";
+            document.getElementById('saveMagBtn').innerText = "میگزین محفوظ کریں";
+            document.getElementById('cancelMagEditBtn').style.display = 'none';
+        };
 
         // 4. Results (Load for Delete with Readable Class & Fasl)
         onValue(dbRef(db, 'jamiaData/results'), (snapshot) => {
@@ -850,18 +883,33 @@
             btn.disabled = false;
         });
 
-        // 3. Magazine
+        // 3. Magazine (Add & Update)
         document.getElementById('magazineForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = e.target.querySelector('button');
+            const btn = document.getElementById('saveMagBtn');
+            const editId = document.getElementById('editMagId').value;
+            const oldCat = document.getElementById('editMagOldCat').value;
             const category = document.getElementById('magCategory').value;
-            const title = document.getElementById('magTitle').value;
-            const link = document.getElementById('magLink').value;
+            const title = document.getElementById('magTitle').value.trim();
+            const link = document.getElementById('magLink').value.trim().replace(/^https:\/\//i, 'https://');
             btn.innerText = "محفوظ ہو رہا ہے..."; btn.disabled = true;
             try {
-                await push(dbRef(db, `jamiaData/magazines/${category}`), { title: title, url: link, time: Date.now() });
-                alert("میگزین کا لنک کامیابی سے محفوظ ہو گیا!");
-                e.target.reset();
+                if (editId) {
+                    const existing = (window.adminMagsMap[oldCat] && window.adminMagsMap[oldCat][editId]) || {};
+                    if (oldCat && oldCat !== category) {
+                        await remove(dbRef(db, `jamiaData/magazines/${oldCat}/${editId}`));
+                    }
+                    await set(dbRef(db, `jamiaData/magazines/${category}/${editId}`), {
+                        title: title,
+                        url: link,
+                        time: existing.time || Date.now()
+                    });
+                    alert("میگزین کامیابی سے اپڈیٹ ہو گیا!");
+                } else {
+                    await push(dbRef(db, `jamiaData/magazines/${category}`), { title: title, url: link, time: Date.now() });
+                    alert("میگزین کا لنک کامیابی سے محفوظ ہو گیا!");
+                }
+                resetMagForm();
             } catch (error) { alert("Error: " + error.message); }
             btn.innerText = "میگزین محفوظ کریں"; btn.disabled = false;
         });
@@ -872,8 +920,8 @@
             const btn = e.target.querySelector('button');
             const resClass = document.getElementById('resultClass').value;
             const resSemester = document.getElementById('resultSemester').value;
-            const title = document.getElementById('resultTitle').value;
-            const link = document.getElementById('resultLink').value;
+            const title = document.getElementById('resultTitle').value.trim();
+            const link = document.getElementById('resultLink').value.trim().replace(/^https:\/\//i, 'https://');
             btn.innerText = "محفوظ ہو رہا ہے..."; btn.disabled = true;
             try {
                 await push(dbRef(db, `jamiaData/results/${resClass}`), { 
@@ -894,7 +942,7 @@
             const btn = document.getElementById('savePhotoBtn');
             const editId = document.getElementById('editPhotoId').value;
             const existingPhoto = editId ? window.adminPhotosMap[editId] : null;
-            const link = document.getElementById('photoLink').value.trim();
+            const link = document.getElementById('photoLink').value.trim().replace(/^https:\/\//i, 'https://');
 
             btn.innerText = "محفوظ ہو رہا ہے...";
             btn.disabled = true;
