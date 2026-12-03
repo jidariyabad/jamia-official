@@ -1442,7 +1442,19 @@
             window.showPage('announcements', annNavBtn);
         };
 
-// --- OPEN PDF IN IFRAME ---
+// --- OPEN & CLOSE PDF WITH MOBILE BACK BUTTON SUPPORT ---
+        let isPdfHistoryOpen = false;
+
+        function hidePdfModalUI() {
+            const modal = document.getElementById('pdfModal');
+            const iframe = document.getElementById('pdfIframe');
+            if (modal) modal.style.display = 'none';
+            if (iframe && iframe.parentElement) {
+                iframe.parentElement.innerHTML = '<iframe id="pdfIframe" src="" style="position: absolute; top: -56px; left: 0; width: 100%; height: calc(100% + 56px); border: none;"></iframe>';
+            }
+            document.body.style.overflow = 'auto';
+        }
+
         window.openPdf = function(url) {
             if (!url) return;
             let cleanUrl = url.trim().replace(/^https:\/\//i, 'https://');
@@ -1457,20 +1469,36 @@
                     cleanUrl = `https://drive.google.com/file/d/${fileId}/preview`;
                 }
             }
+
             const iframe = document.getElementById('pdfIframe');
-            iframe.src = 'about:blank';
-            setTimeout(() => {
-                iframe.src = cleanUrl;
-            }, 50);
+            if (iframe && iframe.parentElement) {
+                iframe.parentElement.innerHTML = `<iframe id="pdfIframe" src="${cleanUrl}" style="position: absolute; top: -56px; left: 0; width: 100%; height: calc(100% + 56px); border: none;"></iframe>`;
+            }
+
             document.getElementById('pdfModal').style.display = 'block';
-            document.body.style.overflow = 'hidden'; 
+            document.body.style.overflow = 'hidden';
+
+            if (!isPdfHistoryOpen) {
+                history.pushState({ pdfModal: true }, '');
+                isPdfHistoryOpen = true;
+            }
         };
 
         window.closePdf = function() {
-            document.getElementById('pdfModal').style.display = 'none';
-            document.getElementById('pdfIframe').src = '';
-            document.body.style.overflow = 'auto'; 
+            if (isPdfHistoryOpen) {
+                history.back();
+            } else {
+                hidePdfModalUI();
+            }
         };
+
+        window.addEventListener('popstate', () => {
+            const modal = document.getElementById('pdfModal');
+            if (modal && modal.style.display === 'block') {
+                isPdfHistoryOpen = false;
+                hidePdfModalUI();
+            }
+        });
 
         // --- 1. FETCH LIVE NOTICE ---
         window.liveNoticeData = null;
