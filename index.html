@@ -1504,7 +1504,7 @@
             }
         };
 
-        // --- 2. FETCH MAGAZINES ---
+// --- 2. FETCH MAGAZINES (NEWEST FIRST) ---
         const magRef = ref(db, 'jamiaData/magazines');
         onValue(magRef, (snapshot) => {
             const studentMagArea = document.getElementById('studentMagListArea');
@@ -1518,23 +1518,34 @@
                 const currentLang = document.getElementById('langSelect').value || 'ur';
                 const viewPdfTxt = translations[currentLang].viewPdf;
 
-                if(data.student_mag && studentMagArea) {
-                    Object.values(data.student_mag).forEach(item => {
-                        studentMagArea.innerHTML += `
-                            <div class="dynamic-item-row" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">
-                                <span style="font-size:23px;">${item.title}</span>
-                                <button onclick="window.openPdf('${item.url}')" class="download-btn" data-key="viewPdf" style="margin-top:0;">${viewPdfTxt}</button>
-                            </div>`;
+                const renderMagList = (itemsObj, targetArea) => {
+                    Object.values(itemsObj).reverse().forEach(item => {
+                        const row = document.createElement('div');
+                        row.className = 'dynamic-item-row';
+                        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;';
+
+                        const titleSpan = document.createElement('span');
+                        titleSpan.style.fontSize = '23px';
+                        titleSpan.textContent = item.title || '';
+
+                        const btn = document.createElement('button');
+                        btn.className = 'download-btn';
+                        btn.setAttribute('data-key', 'viewPdf');
+                        btn.style.marginTop = '0';
+                        btn.textContent = viewPdfTxt;
+                        btn.onclick = () => window.openPdf(item.url);
+
+                        row.appendChild(titleSpan);
+                        row.appendChild(btn);
+                        targetArea.appendChild(row);
                     });
+                };
+
+                if(data.student_mag && studentMagArea) {
+                    renderMagList(data.student_mag, studentMagArea);
                 }
                 if(data.jamia_mag && jamiaMagArea) {
-                    Object.values(data.jamia_mag).forEach(item => {
-                        jamiaMagArea.innerHTML += `
-                            <div class="dynamic-item-row" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">
-                                <span style="font-size:23px;">${item.title}</span>
-                                <button onclick="window.openPdf('${item.url}')" class="download-btn" data-key="viewPdf" style="margin-top:0;">${viewPdfTxt}</button>
-                            </div>`;
-                    });
+                    renderMagList(data.jamia_mag, jamiaMagArea);
                 }
             }
         });
