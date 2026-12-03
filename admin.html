@@ -420,10 +420,12 @@
                 </div>
             </div>
 
-            <!-- TAB 3: Magazine -->
+<!-- TAB 3: Magazine -->
             <div id="magTab" class="tab-content">
                 <form id="magazineForm">
-                    <h3>نیا میگزین شامل کریں</h3>
+                    <h3 id="magFormHeading">نیا میگزین شامل کریں</h3>
+                    <input type="hidden" id="editMagId" value="">
+                    <input type="hidden" id="editMagOldCat" value="">
                     <select id="magCategory" required>
                         <option value="">میگزین کی قسم منتخب کریں...</option>
                         <option value="student_mag">طلبہ کا میگزین</option>
@@ -431,7 +433,10 @@
                     </select>
                     <input type="text" id="magTitle" placeholder="میگزین کا نام / شمارہ نمبر (اردو میں)" required>
                     <input type="url" id="magLink" placeholder="میگزین کا گوگل ڈرائیو لنک (URL) یہاں پیسٹ کریں" required>
-                    <button type="submit">میگزین محفوظ کریں</button>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="submit" id="saveMagBtn" style="flex: 2;">میگزین محفوظ کریں</button>
+                        <button type="button" id="cancelMagEditBtn" class="cancel-btn" onclick="resetMagForm()" style="display: none; flex: 1;">منسوخ کریں</button>
+                    </div>
                 </form>
                 <div class="item-list">
                     <h3>پہلے سے موجود میگزین</h3>
