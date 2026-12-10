@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جامعہ اسلامیہ دریاباد</title>
+   <title>جامعہ اسلامیہ دریاباد | الجامعة الإسلامية بدرياباد | Jamia Islamia Dariyabad | जामिया इस्लामिया दरियाबाद</title>
     
     <!-- App Logo & PWA Setup -->
     <link rel="icon" type="image/png" href="./logo.png">
@@ -1911,14 +1911,15 @@
                 }
             });
 
-            // Dynamic sections update
+           // Dynamic sections update
             window.updateStaffDisplay();
             window.updateAnnouncementsDisplay();
             window.updateNoticeDisplay();
             window.updatePhotoCaptions(lang);
-            window.updateResultsDisplay(); 
+            window.updateResultsDisplay();
+            document.title = translations[lang].jamiaName;
         };
-
+        
         // --- DIRECT NATIVE PWA INSTALLATION LOGIC ---
         let deferredPrompt = null;
         const installBanner = document.getElementById('installBanner');
