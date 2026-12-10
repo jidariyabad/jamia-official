@@ -159,6 +159,29 @@
         body.lang-ar .navbar-brand { font-size: 23px; }
         body.lang-en .navbar-brand { font-size: 21px; }
         body.lang-hi .navbar-brand { font-size: 22px; }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theme-toggle-btn {
+            border: 1px solid rgba(212, 175, 55, 0.75);
+            background: rgba(6, 34, 25, 0.7);
+            color: var(--accent-gold);
+            border-radius: 20px;
+            padding: 4px 11px;
+            font-size: 15px;
+            line-height: 1.2;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
         
         .lang-switcher select {
             font-family: inherit;
@@ -609,6 +632,123 @@
             color: rgba(255, 255, 255, 0.55);
         }
 
+        /* DARK MODE STYLES */
+        body.dark-mode {
+            --bg-light: #0c1613;
+            --text-dark: #e4ede9;
+            background-color: #0c1613;
+            color: #e4ede9;
+        }
+        body.dark-mode .nav-links-wrapper {
+            background-color: #111f1a;
+            border-bottom-color: #213830;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+        body.dark-mode .nav-links a {
+            background-color: #172922;
+            border-color: #264237;
+            color: #dce8e3;
+        }
+        body.dark-mode .nav-links a:hover {
+            background-color: #1f362d;
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        body.dark-mode .nav-links a.active {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+        body.dark-mode .content-card {
+            background-color: #13221c;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+            border-top-color: var(--accent-gold);
+        }
+        body.dark-mode .section-title,
+        body.dark-mode .content-card h3 {
+            color: #f0d479 !important;
+        }
+        body.dark-mode .view-all-btn {
+            background-color: #192d25;
+            color: #e8ca68;
+            border-color: #2f5244;
+        }
+        body.dark-mode .view-all-btn:hover {
+            background-color: var(--accent-gold);
+            color: #062219;
+        }
+        body.dark-mode .announcement-card {
+            background-color: #182b24;
+            border-color: #274439;
+        }
+        body.dark-mode .ann-title {
+            color: #f0d479;
+        }
+        body.dark-mode .ann-date-badge {
+            background-color: #0f4c3a;
+            color: #f3df9b;
+        }
+        body.dark-mode .ann-body {
+            color: #dce8e3;
+        }
+        body.dark-mode .staff-card {
+            background-color: #182b24;
+            border-color: #274439;
+            border-right-color: var(--accent-gold);
+        }
+        body.dark-mode.ltr .staff-card {
+            border-right-color: #274439;
+            border-left-color: var(--accent-gold);
+        }
+        body.dark-mode .staff-name {
+            color: #e8f1ed;
+        }
+        body.dark-mode .staff-role {
+            color: #e8ca68;
+        }
+        body.dark-mode .contact-box {
+            background-color: #182b24;
+            border-color: #274439;
+        }
+        body.dark-mode .contact-box h3 {
+            color: #f0d479;
+        }
+        body.dark-mode .contact-highlight,
+        body.dark-mode .contact-box a.ltr-num {
+            color: #a8e6cf !important;
+        }
+        body.dark-mode .filter-grid {
+            background-color: #182b24;
+            border: 1px solid #274439;
+        }
+        body.dark-mode .filter-grid label {
+            color: #f0d479 !important;
+        }
+        body.dark-mode .filter-select {
+            background-color: #111f1a;
+            color: #e4ede9;
+            border-color: #2f5244;
+        }
+        body.dark-mode .dynamic-item-row {
+            border-bottom-color: #274439 !important;
+        }
+        body.dark-mode .download-btn {
+            background-color: #187a5d;
+            border-color: var(--accent-gold);
+            color: #ffffff;
+        }
+        body.dark-mode .download-btn:hover {
+            background-color: var(--accent-gold);
+            color: #062219;
+        }
+        body.dark-mode #photoGalleryArea > div {
+            background-color: #182b24 !important;
+            border-color: #274439 !important;
+        }
+        body.dark-mode #photoGalleryArea p {
+            color: #f0d479 !important;
+        }
+
         /* TABLET & MOBILE RESPONSIVE SETTINGS */
         @media (max-width: 992px) {
             .staff-grid { grid-template-columns: repeat(2, 1fr); }
@@ -642,6 +782,7 @@
             body.lang-en .navbar-brand { font-size: 16px; }
             body.lang-hi .navbar-brand { font-size: 17px; }
 
+            .theme-toggle-btn { font-size: 13px; padding: 3px 9px; }
             .lang-switcher select { font-size: 15px; padding: 2px 10px; }
             body.lang-ar .lang-switcher select,
             body.lang-en .lang-switcher select,
@@ -654,6 +795,9 @@
             .nav-links-wrapper {
                 padding: 8px 10px;
                 background-color: #f0f5f3;
+            }
+            body.dark-mode .nav-links-wrapper {
+                background-color: #111f1a;
             }
             .nav-links {
                 display: grid;
@@ -673,6 +817,10 @@
                 border: 1px solid #dce6e2;
                 border-radius: 6px;
                 white-space: normal;
+            }
+            body.dark-mode .nav-links a {
+                background-color: #172922;
+                border-color: #264237;
             }
             body.lang-ar .nav-links a { font-size: 15px; }
             body.lang-en .nav-links a { font-size: 12px; }
@@ -757,13 +905,18 @@
                     <img src="./logo.png" onerror="this.style.display='none'" class="brand-logo" alt="Logo">
                     <div class="navbar-brand" data-key="jamiaName">جامعہ اسلامیہ دریاباد</div>
                 </div>
-                <div class="lang-switcher">
-                    <select id="langSelect" onchange="changeLanguage()">
-                        <option value="ur">اردو</option>
-                        <option value="ar">العربية</option>
-                        <option value="en">English</option>
-                        <option value="hi">हिन्दी</option>
-                    </select>
+                <div class="nav-controls">
+                    <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" type="button" aria-label="Dark and Light Mode" title="Dark / Light Mode">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                    <div class="lang-switcher">
+                        <select id="langSelect" onchange="changeLanguage()">
+                            <option value="ur">اردو</option>
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
@@ -998,6 +1151,10 @@
                             <a href="tel:+919451859733" class="ltr-num" style="color: var(--primary-dark); text-decoration: none;">+91-9451859733</a>
                         </p>
                         <p class="contact-row">
+                            <span data-key="nayebNazimPhoneLabel">نائب ناظم (فضیلۃ الشیخ محمد نعیم السلفی):</span> 
+                            <a href="tel:+917267941443" class="ltr-num" style="color: var(--primary-dark); text-decoration: none;">+91-7267941443</a>
+                        </p>
+                        <p class="contact-row">
                             <span data-key="shaikhPhoneLabel">شیخ الجامعہ (فضیلۃ الشیخ سیف الرحمن المدنی):</span> 
                             <a href="tel:+919044330940" class="ltr-num" style="color: var(--primary-dark); text-decoration: none;">+91 90443 30940</a>
                         </p>
@@ -1073,6 +1230,27 @@
         const analytics = getAnalytics(app);
         const db = getDatabase(app);
 
+        // --- DARK / LIGHT MODE TOGGLE ---
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('jamiaTheme');
+            const iconEl = document.getElementById('themeIcon');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                if (iconEl) iconEl.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-mode');
+                if (iconEl) iconEl.textContent = '🌙';
+            }
+        }
+        applySavedTheme();
+
+        window.toggleTheme = function() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('jamiaTheme', isDark ? 'dark' : 'light');
+            const iconEl = document.getElementById('themeIcon');
+            if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        };
+
         // --- STAFF DATA IN ALL 4 LANGUAGES ---
         const staffData = [
             {
@@ -1092,6 +1270,12 @@
                 ar: { name: "الشيخ رفيع الدين الرياضي", role: "شيخ الجامعة المساعد" },
                 en: { name: "Sheikh Rafiuddin Ar-Riyazi", role: "Assistant Principal" },
                 hi: { name: "शेख़ रफ़ीउद्दीन अर-रियाज़ी", role: "सहायक प्रधानाचार्य" }
+            },
+            {
+                ur: { name: "الشیخ محمد نعیم السلفی", role: "نائب ناظم" },
+                ar: { name: "الشيخ محمد نعيم السلفي", role: "نائب الناظم" },
+                en: { name: "Sheikh Mohammad Nayeem As-Salafi", role: "Deputy Administrator (Nayeb Nazim)" },
+                hi: { name: "शेख़ मोहम्मद नईम अस-सलफ़ी", role: "नायब नाज़िम (उप-प्रबंधक)" }
             },
             {
                 ur: { name: "الدکتور توصیف الرحمن العمری", role: "استاذ" },
@@ -1152,6 +1336,12 @@
                 ar: { name: "الشيخ محمد إدريس الجامعي", role: "أستاذ" },
                 en: { name: "Sheikh Mohammad Idris Al-Jamai", role: "Teacher" },
                 hi: { name: "शेख़ मोहम्मद इदरीस अल-जामई", role: "शिक्षक" }
+            },
+            {
+                ur: { name: "الشیخ محمد یاسر المدنی", role: "استاذ" },
+                ar: { name: "الشيخ محمد ياسر المدني", role: "أستاذ" },
+                en: { name: "Sheikh Mohammad Yasir Al-Madani", role: "Teacher" },
+                hi: { name: "शेख़ मोहम्मद यासिर अल-मदनी", role: "शिक्षक" }
             },
             {
                 ur: { name: "المقری کلیم اللہ", role: "مقری" },
@@ -1262,7 +1452,7 @@
                 selectClassPrompt: "براہ کرم اوپر سے اپنا درجہ منتخب کریں۔", noResultFound: "اس درجے کا کوئی رزلٹ موجود نہیں ہے۔",
                 addressHeading: "خط و کتابت کا پتہ", nazimLabel: "امین عام و ناظمِ اعلیٰ:", nazimName: "فضیلۃ الشیخ عتیق الرحمن الندوی",
                 fullAddress: "جامعہ اسلامیہ دریاباد، پوسٹ دودھارا، ضلع سنت کبیر نگر، یو پی - 272125",
-                phoneLabel: "رابطہ نمبر (امین عام و ناظمِ اعلیٰ):", shaikhPhoneLabel: "شیخ الجامعہ (فضیلۃ الشیخ سیف الرحمن المدنی):", emailLabel: "ای میل:", webLabel: "ویب سائٹ:",
+                phoneLabel: "رابطہ نمبر (امین عام و ناظمِ اعلیٰ):", nayebNazimPhoneLabel: "نائب ناظم (فضیلۃ الشیخ محمد نعیم السلفی):", shaikhPhoneLabel: "شیخ الجامعہ (فضیلۃ الشیخ سیف الرحمن المدنی):", emailLabel: "ای میل:", webLabel: "ویب سائٹ:",
                 bankHeading: "ترسیلِ زر (بینک تفصیلات)", accHolderLabel: "نامِ اکاؤنٹ:", accHolderName: "اہل حدیث تعلیمی و رفاہی سوسائٹی / جامعہ اسلامیہ دریاباد",
                 accNumLabel: "اکاؤنٹ نمبر (A/C):", ifscLabel: "آئی ایف ایس سی کوڈ (IFSC):",
                 footerText: "تمام حقوق محفوظ ہیں © 2026 جامعہ اسلامیہ دریاباد",
@@ -1296,7 +1486,7 @@
                 selectClassPrompt: "يرجى تحديد صفك الدراسي من الأعلى.", noResultFound: "لا توجد نتائج مسجلة لهذا الصف.",
                 addressHeading: "عنوان المراسلة", nazimLabel: "الأمين العام وناظم الجامعة:", nazimName: "فضيلة الشيخ عتيق الرحمن الندوي",
                 fullAddress: "الجامعة الإسلامية بدرياباد، بريد دودهارا، مديرية سنت كبير نغر، يو بي - 272125، الهند",
-                phoneLabel: "رقم الهاتف (الأمين العام وناظم الجامعة):", shaikhPhoneLabel: "شيخ الجامعة (فضيلة الشيخ سيف الرحمن المدني):", emailLabel: "البريد الإلكتروني:", webLabel: "الموقع الإلكتروني:",
+                phoneLabel: "رقم الهاتف (الأمين العام وناظم الجامعة):", nayebNazimPhoneLabel: "نائب الناظم (فضيلة الشيخ محمد نعيم السلفي):", shaikhPhoneLabel: "شيخ الجامعة (فضيلة الشيخ سيف الرحمن المدني):", emailLabel: "البريد الإلكتروني:", webLabel: "الموقع الإلكتروني:",
                 bankHeading: "بيانات الحساب البنكي للتبرعات", accHolderLabel: "اسم الحساب:", accHolderName: "جمعية أهل الحديث التعليمية والرفاهية / الجامعة الإسلامية بدرياباد",
                 accNumLabel: "رقم الحساب (A/C):", ifscLabel: "رمز IFSC:",
                 footerText: "جميع الحقوق محفوظة © 2026 الجامعة الإسلامية بدرياباد",
@@ -1330,7 +1520,7 @@
                 selectClassPrompt: "Please select your class from the dropdown above.", noResultFound: "No results found for this class.",
                 addressHeading: "Correspondence Address", nazimLabel: "General Secretary & Nazim-e-Ala:", nazimName: "Fazeelat Ash-Sheikh Atiqur Rahman An-Nadwi",
                 fullAddress: "Jamia Islamia Dariyabad, Post Dudhara, Dist. Sant Kabir Nagar, U.P. - 272125",
-                phoneLabel: "Contact Number (General Secretary & Nazim-e-Ala):", shaikhPhoneLabel: "Sheikh-ul-Jamia (Fazeelat Ash-Sheikh Saifur Rahman Al-Madani):", emailLabel: "Email:", webLabel: "Website:",
+                phoneLabel: "Contact Number (General Secretary & Nazim-e-Ala):", nayebNazimPhoneLabel: "Nayeb Nazim (Fazeelat Ash-Sheikh Mohammad Nayeem As-Salafi):", shaikhPhoneLabel: "Sheikh-ul-Jamia (Fazeelat Ash-Sheikh Saifur Rahman Al-Madani):", emailLabel: "Email:", webLabel: "Website:",
                 bankHeading: "Bank Details for Remittance", accHolderLabel: "Account Name:", accHolderName: "Ahl-e-Hadees Educational & Welfare Society / Jamia Islamia Dariyabad",
                 accNumLabel: "Account No. (A/C):", ifscLabel: "IFSC Code:",
                 footerText: "All rights reserved © 2026 Jamia Islamia Dariyabad",
@@ -1364,7 +1554,7 @@
                 selectClassPrompt: "कृपया ऊपर से अपनी कक्षा चुनें।", noResultFound: "इस कक्षा के लिए कोई परिणाम नहीं मिला।",
                 addressHeading: "पत्राचार का पता", nazimLabel: "महासचिव एवं नाज़िम-ए-आला:", nazimName: "फ़ज़ीलत अश-शेख अतीक़ुर्रहमान अन-नदवी",
                 fullAddress: "जामिया इस्लामिया दरियाबाद, पोस्ट दुधारा, जिला संत कबीर नगर, उ.प्र. - 272125",
-                phoneLabel: "संपर्क नंबर (महासचिव एवं नाज़िम-ए-आला):", shaikhPhoneLabel: "शेख़ुल जामिया (फ़ज़ीलत अश-शेख़ सैफ़ुर्रहमान अल-मदनी):", emailLabel: "ईमेल:", webLabel: "वेबसाइट:",
+                phoneLabel: "संपर्क नंबर (महासचिव एवं नाज़िम-ए-आला):", nayebNazimPhoneLabel: "नायब नाज़िम (फ़ज़ीलत अश-शेख़ मोहम्मद नईम अस-सलफ़ी):", shaikhPhoneLabel: "शेख़ुल जामिया (फ़ज़ीलत अश-शेख़ सैफ़ुर्रहमान अल-मदनी):", emailLabel: "ईमेल:", webLabel: "वेबसाइट:",
                 bankHeading: "बैंक विवरण (सहयोग हेतु)", accHolderLabel: "खाता नाम:", accHolderName: "अहल-ए-हदीस एजुकेशनल एंड वेलफेयर सोसाइटी / जामिया इस्लामिया दरियाबाद",
                 accNumLabel: "खाता संख्या (A/C):", ifscLabel: "IFSC कोड:",
                 footerText: "सर्वाधिकार सुरक्षित © 2026 जामिया इस्लामिया दरियाबाद",
@@ -1697,13 +1887,14 @@
             const lang = document.getElementById('langSelect').value;
             const body = document.body;
             const htmlTag = document.getElementById('html-tag');
+            const isDark = body.classList.contains('dark-mode');
 
             if(lang === 'en' || lang === 'hi') {
-                body.className = `ltr lang-${lang}`;
+                body.className = `ltr lang-${lang}${isDark ? ' dark-mode' : ''}`;
                 htmlTag.dir = "ltr";
                 document.querySelector('marquee').direction = "left"; 
             } else {
-                body.className = `rtl lang-${lang}`;
+                body.className = `rtl lang-${lang}${isDark ? ' dark-mode' : ''}`;
                 htmlTag.dir = "rtl";
                 document.querySelector('marquee').direction = "right";
             }
